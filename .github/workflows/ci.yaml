@@ -95,7 +95,7 @@ jobs:
 
   integration-test:
     name: Integration Test (MCP)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -125,7 +125,7 @@ jobs:
 
   images:
     name: Build Images
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
