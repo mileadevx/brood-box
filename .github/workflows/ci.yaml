@@ -18,7 +18,7 @@ env:
 jobs:
   test:
     name: Test (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest, macos-15]
@@ -43,7 +43,7 @@ jobs:
 
   lint:
     name: Lint (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest, macos-15]
@@ -73,7 +73,7 @@ jobs:
 
   build:
     name: Build (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest, macos-15]
@@ -95,7 +95,7 @@ jobs:
 
   integration-test:
     name: Integration Test (MCP)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -125,7 +125,7 @@ jobs:
 
   images:
     name: Build Images
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
